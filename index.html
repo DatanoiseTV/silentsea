@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Silent Sea - Interactive Experience</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon-9onet6Nz.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-CoPkwjPr.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D3SZUKxg.css">
+</head>
+<body>
+    <div id="app">
+        <canvas id="stars-canvas"></canvas>
+
+        <!-- HUD Elements -->
+        <div id="hud-top">
+            <div class="hud-element">
+                <svg width="200" height="60" class="hud-graphic">
+                    <polyline points="10,50 30,10 50,30 70,20 90,40 110,15 130,35 150,25 170,45 190,20"
+                              stroke="#00ff64" stroke-width="1" fill="none" opacity="0.6"/>
+                    <text x="10" y="55" fill="#00ff64" font-size="10" font-family="Share Tech Mono">SIGNAL STRENGTH</text>
+                </svg>
+            </div>
+            <div class="hud-element" id="mission-timer">
+                <span class="label">MET</span>
+                <span class="value">T+000:00:00:00</span>
+            </div>
+            <div class="hud-element">
+                <svg width="200" height="60" class="hud-graphic">
+                    <circle cx="30" cy="30" r="20" stroke="#00ff64" stroke-width="1" fill="none" opacity="0.4"/>
+                    <circle cx="30" cy="30" r="15" stroke="#00ff64" stroke-width="1" fill="none" opacity="0.6"/>
+                    <circle cx="30" cy="30" r="10" stroke="#00ff64" stroke-width="1" fill="none" opacity="0.8"/>
+                    <circle cx="30" cy="30" r="3" fill="#00ff64"/>
+                    <text x="60" y="35" fill="#00ff64" font-size="10" font-family="Share Tech Mono">LUNA RELAY ACTIVE</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- LED Status Panel -->
+        <div id="led-panel">
+            <div class="led-group">
+                <div class="led-indicator">
+                    <div class="led led-green active" data-label="PWR"></div>
+                    <span class="led-label">PWR</span>
+                </div>
+                <div class="led-indicator">
+                    <div class="led led-green" data-label="TX" id="tx-led"></div>
+                    <span class="led-label">TX</span>
+                </div>
+                <div class="led-indicator">
+                    <div class="led led-green" data-label="RX" id="rx-led"></div>
+                    <span class="led-label">RX</span>
+                </div>
+            </div>
+            <div class="led-group">
+                <div class="led-indicator">
+                    <div class="led led-amber active" data-label="DSN"></div>
+                    <span class="led-label">DSN</span>
+                </div>
+                <div class="led-indicator">
+                    <div class="led led-green active" data-label="LOCK"></div>
+                    <span class="led-label">LOCK</span>
+                </div>
+                <div class="led-indicator">
+                    <div class="led led-red" data-label="ERR"></div>
+                    <span class="led-label">ERR</span>
+                </div>
+            </div>
+            <div class="led-group">
+                <div class="led-indicator">
+                    <div class="led led-amber" data-label="TDRS"></div>
+                    <span class="led-label">TDRS</span>
+                </div>
+                <div class="led-indicator">
+                    <div class="led led-green" data-label="KA"></div>
+                    <span class="led-label">KA</span>
+                </div>
+                <div class="led-indicator">
+                    <div class="led led-green active" data-label="XBD"></div>
+                    <span class="led-label">XBD</span>
+                </div>
+            </div>
+            <div class="system-status">
+                <div class="status-line">
+                    <span class="status-label">S-BAND:</span>
+                    <div class="status-bar">
+                        <div class="status-fill" id="sband-bar"></div>
+                    </div>
+                    <span class="status-value">2.3 kb/s</span>
+                </div>
+                <div class="status-line">
+                    <span class="status-label">X-BAND:</span>
+                    <div class="status-bar">
+                        <div class="status-fill" id="xband-bar"></div>
+                    </div>
+                    <span class="status-value">8.1 kb/s</span>
+                </div>
+                <div class="status-line">
+                    <span class="status-label">KA-BAND:</span>
+                    <div class="status-bar">
+                        <div class="status-fill" id="kaband-bar"></div>
+                    </div>
+                    <span class="status-value">0.0 kb/s</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Systems Monitor Panel -->
+        <div id="systems-panel">
+            <div class="systems-header">SUBSYSTEMS</div>
+            <div class="system-row">
+                <span class="system-name">ECLSS</span>
+                <div class="system-indicator active"></div>
+                <span class="system-value">NOMINAL</span>
+            </div>
+            <div class="system-row">
+                <span class="system-name">GNCS</span>
+                <div class="system-indicator active"></div>
+                <span class="system-value">3-AXIS</span>
+            </div>
+            <div class="system-row">
+                <span class="system-name">EPS</span>
+                <div class="system-indicator active"></div>
+                <span class="system-value">27.3V</span>
+            </div>
+            <div class="system-row">
+                <span class="system-name">TCS</span>
+                <div class="system-indicator active"></div>
+                <span class="system-value">18.2°C</span>
+            </div>
+            <div class="system-row">
+                <span class="system-name">CDH</span>
+                <div class="system-indicator active"></div>
+                <span class="system-value">PRIME</span>
+            </div>
+        </div>
+
+        <div id="scene-container">
+            <svg id="main-svg" viewBox="0 0 1920 1080">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00ff64" stroke-width="0.5" opacity="0.1"/>
+                    </pattern>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+            </svg>
+        </div>
+
+        <div id="ui-layer">
+            <div id="title-screen" class="screen active">
+                <div class="tech-frame">
+                    <svg class="corner-decoration top-left">
+                        <polyline points="0,20 0,0 20,0" stroke="#00ff64" stroke-width="2" fill="none"/>
+                    </svg>
+                    <svg class="corner-decoration top-right">
+                        <polyline points="30,0 50,0 50,20" stroke="#00ff64" stroke-width="2" fill="none"/>
+                    </svg>
+                    <svg class="corner-decoration bottom-left">
+                        <polyline points="0,30 0,50 20,50" stroke="#00ff64" stroke-width="2" fill="none"/>
+                    </svg>
+                    <svg class="corner-decoration bottom-right">
+                        <polyline points="30,50 50,50 50,30" stroke="#00ff64" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+
+                <h1 class="title">THE SILENT SEA</h1>
+                <div class="subtitle-container">
+                    <div class="scan-line"></div>
+                    <p class="subtitle">LUNAR TRANSMISSION PROTOCOL v3.7</p>
+                </div>
+
+                <button id="start-btn" class="action-btn">
+                    <span class="btn-text">INITIALIZE UPLINK</span>
+                    <span class="btn-indicator">▶</span>
+                </button>
+
+                <button id="sound-toggle" class="sound-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 6L8 10H4V14H8L12 18V6Z" stroke="#00ff64" stroke-width="2"/>
+                        <path class="sound-waves" d="M16 8C17 9 17 11 17 12C17 13 17 15 16 16M19 5C21 7 21 10 21 12C21 14 21 17 19 19" stroke="#00ff64" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="story-screen" class="screen">
+                <div id="terminal-frame">
+                    <div id="terminal-header">
+                        <div class="terminal-status">
+                            <span class="status-dot"></span>
+                            <span class="status-text">DSN UPLINK ACTIVE</span>
+                        </div>
+                        <div class="terminal-info">
+                            <span>S-BAND: 2.290 GHz</span>
+                            <span>RSSI: -48 dBm</span>
+                            <span>BER: 1.2E-6</span>
+                        </div>
+                    </div>
+                    <div id="text-container">
+                        <div id="text-wrapper">
+                            <p id="story-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="choices-container"></div>
+            </div>
+
+            <div id="chapter-title" class="chapter-overlay"></div>
+        </div>
+
+        <!-- Side radar display -->
+        <div id="radar-display">
+            <svg width="150" height="150">
+                <circle cx="75" cy="75" r="70" stroke="#00ff64" stroke-width="1" fill="none" opacity="0.3"/>
+                <circle cx="75" cy="75" r="50" stroke="#00ff64" stroke-width="1" fill="none" opacity="0.2"/>
+                <circle cx="75" cy="75" r="30" stroke="#00ff64" stroke-width="1" fill="none" opacity="0.1"/>
+                <line x1="75" y1="5" x2="75" y2="145" stroke="#00ff64" stroke-width="0.5" opacity="0.2"/>
+                <line x1="5" y1="75" x2="145" y2="75" stroke="#00ff64" stroke-width="0.5" opacity="0.2"/>
+                <g class="radar-sweep">
+                    <line x1="75" y1="75" x2="75" y2="5" stroke="#00ff64" stroke-width="2" opacity="0.8">
+                        <animateTransform
+                            attributeName="transform"
+                            attributeType="XML"
+                            type="rotate"
+                            from="0 75 75"
+                            to="360 75 75"
+                            dur="4s"
+                            repeatCount="indefinite"/>
+                    </line>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+</body>
+</html>
